@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kev-epss-prioritizer"
+version = "0.1.0"
+description = "Risk-based vulnerability prioritization: enrich a scan with CISA KEV + FIRST EPSS and emit an SLA-dated remediation queue."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["requests>=2.31", "PyYAML>=6.0"]
+
+[project.scripts]
+prioritize = "prioritizer.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+include = ["prioritizer*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

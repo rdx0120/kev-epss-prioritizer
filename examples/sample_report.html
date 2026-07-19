@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vulnerability Remediation Priorities</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 15px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+         margin: 0; padding: 2rem; max-width: 1200px; margin-inline: auto;
+         color: #16181d; background: #fafafa; }
+  h1 { margin: 0 0 .25rem; }
+  .sub { color: #666; margin-bottom: 1.5rem; }
+  .cards { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .card { flex: 1 1 160px; border: 1px solid #e2e2e2; border-radius: 12px;
+          padding: 1rem 1.25rem; background: #fff; }
+  .card .n { font-size: 2rem; font-weight: 700; }
+  .card .l { color: #555; font-size: .85rem; }
+  .card.p1 { border-left: 5px solid #c0392b; }
+  .card.p2 { border-left: 5px solid #e67e22; }
+  .card.p3 { border-left: 5px solid #f1c40f; }
+  .card.p4 { border-left: 5px solid #95a5a6; }
+  h2 { margin-top: 2rem; padding-bottom: .3rem; border-bottom: 2px solid #eee; }
+  h2.p1 { color: #c0392b; } h2.p2 { color: #d35400; }
+  table { width: 100%; border-collapse: collapse; background: #fff;
+          border-radius: 10px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+  th, td { text-align: left; padding: .5rem .6rem; border-bottom: 1px solid #eee;
+           vertical-align: top; font-size: .86rem; }
+  th { background: #f4f4f6; font-weight: 600; }
+  td.why { color: #555; max-width: 380px; }
+  code { background: #f0f0f3; padding: 0 .3em; border-radius: 4px; }
+  footer { margin-top: 2.5rem; color: #888; font-size: .8rem; }
+</style></head><body>
+<h1>Vulnerability Remediation Priorities</h1>
+<div class="sub">Generated 2026-07-18 · KEV + EPSS risk-based prioritization ·
+  9 findings / 5 hosts /
+  8 CVEs ·
+  <strong>7 actionable now (77.8%)</strong></div>
+<div class="cards"><div class="card p1"><div class="n">5</div><div class="l">P1 — Act now</div></div><div class="card p2"><div class="n">2</div><div class="l">P2 — Attend (near term)</div></div><div class="card p3"><div class="n">0</div><div class="l">P3 — Track &amp; re-evaluate</div></div><div class="card p4"><div class="n">2</div><div class="l">P4 — Routine patch cycle</div></div></div>
+<h2 class="p1">P1 — Act now (5)</h2><table><thead><tr><th>Due</th><th>CVE</th><th>KEV</th><th>EPSS</th><th>CVSS</th><th>Host</th><th>Asset</th><th>Why</th></tr></thead><tbody><tr><td>2026-07-20</td><td>CVE-2021-44228</td><td>ransomware</td><td>0.94 (100%)</td><td>10.0</td><td>portal.example-clinic.test</td><td>internet, PHI</td><td class='why'>Listed in CISA KEV — confirmed exploited in the wild.; Linked to known ransomware campaigns.; On a high-value asset (Patient portal (perimeter)).; Past its original CISA due date (2021-12-24) — overdue.</td></tr><tr><td>2026-07-20</td><td>CVE-2023-34362</td><td>ransomware</td><td>0.92 (100%)</td><td>9.8</td><td>ehr-app-01.clinic.local</td><td>PHI</td><td class='why'>Listed in CISA KEV — confirmed exploited in the wild.; Linked to known ransomware campaigns.; On a high-value asset (Clinical app subnet).; Past its original CISA due date (2023-06-23) — overdue.</td></tr><tr><td>2026-07-20</td><td>CVE-2017-0143</td><td>ransomware</td><td>0.68 (99%)</td><td>8.1</td><td>ws-050.clinic.local</td><td>PHI</td><td class='why'>Listed in CISA KEV — confirmed exploited in the wild.; Linked to known ransomware campaigns.; On a high-value asset (Clinical app subnet).; Past its original CISA due date (2022-03-24) — overdue.</td></tr><tr><td>2026-07-20</td><td>CVE-2017-0144</td><td>ransomware</td><td>0.68 (99%)</td><td>8.1</td><td>ws-050.clinic.local</td><td>PHI</td><td class='why'>Listed in CISA KEV — confirmed exploited in the wild.; Linked to known ransomware campaigns.; On a high-value asset (Clinical app subnet).; Past its original CISA due date (2022-03-24) — overdue.</td></tr><tr><td>2026-07-25</td><td>CVE-2019-0708</td><td>KEV</td><td>0.87 (100%)</td><td>9.8</td><td>ws-050.clinic.local</td><td>PHI</td><td class='why'>Listed in CISA KEV — confirmed exploited in the wild.; On a high-value asset (Clinical app subnet).; Past its original CISA due date (2022-03-24) — overdue.</td></tr></tbody></table><h2 class="p2">P2 — Attend (near term) (2)</h2><table><thead><tr><th>Due</th><th>CVE</th><th>KEV</th><th>EPSS</th><th>CVSS</th><th>Host</th><th>Asset</th><th>Why</th></tr></thead><tbody><tr><td>2026-07-25</td><td>CVE-2022-22965</td><td>—</td><td>0.70 (99%)</td><td>9.8</td><td>portal.example-clinic.test</td><td>internet, PHI</td><td class='why'>EPSS 0.70 (&gt;= 0.50, 99.0th percentile) — likely to be exploited within 30 days.; Host is internet-exposed.</td></tr><tr><td>2026-08-01</td><td>—</td><td>—</td><td>—</td><td>7.4</td><td>portal.example-clinic.test</td><td>internet, PHI</td><td class='why'>Not in KEV; no EPSS score available (treated as low likelihood).; SSVC triage: exposure=open, impact=high, likelihood=unlikely -&gt; Attend.; SLA floored by high severity.</td></tr></tbody></table>
+<footer>KEV (confirmed exploited) → Act · EPSS ≥ threshold → Attend ·
+remainder triaged by exposure × impact (SSVC-inspired), SLA-floored by CVSS.</footer>
+</body></html>

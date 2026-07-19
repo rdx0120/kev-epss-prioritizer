@@ -1,0 +1,30 @@
+# Synthetic asset context for the sample scan (generic 5-site clinic reference).
+defaults:
+  internet_exposed: false
+  phi: false
+  pci: false
+
+assets:
+  - match: "203.0.113.10"                 # documentation-range IP (RFC 5737)
+    label: "Patient portal (perimeter)"
+    internet_exposed: true
+    phi: true
+
+  - match: "10.10.0.0/24"                 # clinical application VLAN
+    label: "Clinical app subnet"
+    phi: true
+
+  - match: "ehr-*.clinic.local"           # EHR is the crown jewel
+    label: "EHR application server"
+    phi: true
+    crown_jewel: true
+
+  - match: "10.20.0.0/24"                 # PCI POS VLAN — isolated by design
+    label: "Payment terminals (PCI)"
+    pci: true
+    isolated: true
+
+  - match: "10.30.0.0/24"                 # legacy imaging VLAN — unpatchable devices
+    label: "Imaging devices (legacy)"
+    isolated: true
+    tags: ["legacy", "medical-device"]

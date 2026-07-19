@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NessusClientData_v2>
+  <Report name="Synthetic Internal Scan">
+    <ReportHost name="10.10.0.12">
+      <HostProperties>
+        <tag name="host-ip">10.10.0.12</tag>
+        <tag name="host-fqdn">ehr-app-01.clinic.local</tag>
+      </HostProperties>
+      <ReportItem port="0" protocol="tcp" severity="4"
+                  pluginID="197000" pluginName="Progress MOVEit Transfer SQLi">
+        <cvss3_base_score>9.8</cvss3_base_score>
+        <cvss_base_score>10.0</cvss_base_score>
+        <cve>CVE-2023-34362</cve>
+        <solution>Apply Progress security patch.</solution>
+      </ReportItem>
+    </ReportHost>
+    <ReportHost name="203.0.113.10">
+      <HostProperties>
+        <tag name="host-ip">203.0.113.10</tag>
+        <tag name="host-fqdn">portal.example-clinic.test</tag>
+      </HostProperties>
+      <ReportItem port="443" protocol="tcp" severity="4"
+                  pluginID="156000" pluginName="Apache Log4Shell RCE">
+        <cvss3_base_score>10.0</cvss3_base_score>
+        <cve>CVE-2021-44228</cve>
+        <solution>Upgrade Log4j to 2.17.1+.</solution>
+      </ReportItem>
+      <ReportItem port="443" protocol="tcp" severity="2"
+                  pluginID="157288" pluginName="TLS Version 1.0 Protocol Detection">
+        <cvss_base_score>7.4</cvss_base_score>
+        <solution>Disable TLSv1.0.</solution>
+      </ReportItem>
+    </ReportHost>
+  </Report>
+</NessusClientData_v2>
