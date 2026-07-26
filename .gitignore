@@ -13,3 +13,9 @@ dist/
 !tests/fixtures/*.nessus
 report.md
 report.html
+
+# Real production scan data / private asset context — NEVER commit these.
+# Whole-directory rule (not filename-pattern matching, which is fragile —
+# e.g. a plain "today.csv" export would NOT have matched a "chickasha_*" rule).
+/real-data/
+/tmp/chickasha_*
