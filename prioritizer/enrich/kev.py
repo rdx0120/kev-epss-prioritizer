@@ -79,7 +79,7 @@ class KevCatalog:
     def load_from_file(cls, path: str | Path) -> "KevCatalog":
         import json
 
-        return cls.from_feed_json(json.loads(Path(path).read_text()))
+        return cls.from_feed_json(json.loads(Path(path).read_text(encoding="utf-8")))
 
 
 class OfflineDataMissing(RuntimeError):

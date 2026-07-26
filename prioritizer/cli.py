@@ -119,19 +119,23 @@ def main(argv: list[str] | None = None) -> int:
 
     wrote_any = False
     if args.out:
-        Path(args.out).write_text(render_markdown(items, summary, as_of=args.as_of))
+        # encoding="utf-8" is required explicitly: Path.write_text() otherwise
+        # defaults to locale.getpreferredencoding() (e.g. cp1252 on Windows),
+        # which cannot represent the "->" arrow and other characters used in
+        # the rendered reports and would crash with UnicodeEncodeError.
+        Path(args.out).write_text(render_markdown(items, summary, as_of=args.as_of), encoding="utf-8")
         print(f"wrote {args.out}", file=sys.stderr)
         wrote_any = True
     if args.html:
-        Path(args.html).write_text(render_html(items, summary, as_of=args.as_of))
+        Path(args.html).write_text(render_html(items, summary, as_of=args.as_of), encoding="utf-8")
         print(f"wrote {args.html}", file=sys.stderr)
         wrote_any = True
     if args.json_out:
-        Path(args.json_out).write_text(render_json(items, summary))
+        Path(args.json_out).write_text(render_json(items, summary), encoding="utf-8")
         print(f"wrote {args.json_out}", file=sys.stderr)
         wrote_any = True
     if args.csv_out:
-        Path(args.csv_out).write_text(render_csv(items))
+        Path(args.csv_out).write_text(render_csv(items), encoding="utf-8")
         print(f"wrote {args.csv_out}", file=sys.stderr)
         wrote_any = True
 

@@ -31,7 +31,7 @@ class Cache:
         if not p.exists():
             return None
         try:
-            blob = json.loads(p.read_text())
+            blob = json.loads(p.read_text(encoding="utf-8"))
         except (json.JSONDecodeError, OSError):
             return None
         if max_age_seconds is not None:
@@ -42,14 +42,14 @@ class Cache:
 
     def store(self, key: str, data: Any) -> None:
         payload = {"_cached_at": time.time(), "data": data}
-        self._path(key).write_text(json.dumps(payload))
+        self._path(key).write_text(json.dumps(payload), encoding="utf-8")
 
     def age(self, key: str) -> Optional[float]:
         p = self._path(key)
         if not p.exists():
             return None
         try:
-            blob = json.loads(p.read_text())
+            blob = json.loads(p.read_text(encoding="utf-8"))
         except (json.JSONDecodeError, OSError):
             return None
         return time.time() - blob.get("_cached_at", 0)

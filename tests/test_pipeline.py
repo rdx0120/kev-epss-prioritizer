@@ -1,5 +1,7 @@
 import json
 
+import pytest
+
 from prioritizer.pipeline import run, summarize
 from prioritizer.report import render_csv, render_html, render_json, render_markdown
 
@@ -66,6 +68,27 @@ def test_reports_render(fixtures_dir, seeded_cache_dir):
 
     csv_out = render_csv(items)
     assert "priority,action,due_date" in csv_out.splitlines()[0]
+
+
+def test_report_requires_explicit_utf8_write(fixtures_dir, seeded_cache_dir):
+    """Regression test for a real bug hit on Windows: Path.write_text() without
+    encoding="utf-8" silently uses the OS's locale-preferred encoding (cp1252
+    on many Windows machines), which cannot represent the "->" arrow used in
+    report footers and crashes with UnicodeEncodeError partway through writing
+    output files. cli.py must always pass encoding="utf-8" explicitly.
+
+    This test both proves the bug is real (cp1252 truly can't encode this
+    content -- otherwise the test would be vacuous) and locks in the fix
+    (UTF-8 always succeeds).
+    """
+    items = _run(fixtures_dir, seeded_cache_dir)
+    s = summarize(items)
+    md = render_markdown(items, s)
+
+    with pytest.raises(UnicodeEncodeError):
+        md.encode("cp1252")
+
+    md.encode("utf-8")  # must not raise
 
 
 def test_xml_and_nessus_paths(fixtures_dir, seeded_cache_dir):

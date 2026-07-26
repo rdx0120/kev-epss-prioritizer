@@ -41,7 +41,7 @@ _BOOL_FIELDS = ("internet_exposed", "phi", "pci", "crown_jewel", "isolated")
 
 
 def _load_raw(path: str | Path) -> dict:
-    text = Path(path).read_text()
+    text = Path(path).read_text(encoding="utf-8")
     p = Path(path)
     if p.suffix.lower() in (".yml", ".yaml"):
         try:
