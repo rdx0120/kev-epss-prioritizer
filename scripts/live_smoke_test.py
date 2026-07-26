@@ -18,8 +18,14 @@ api.first.org.
 """
 from __future__ import annotations
 
+import os
 import sys
 import tempfile
+
+# Make the package importable when this script is run directly (python
+# scripts/live_smoke_test.py) without `pip install`-ing the project first:
+# add the repo root (this file's parent's parent) to the import path.
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 # A few well-known CVEs with stable KEV/EPSS presence, used as spot-checks.
 KEV_EXPECTED = "CVE-2021-44228"        # Log4Shell — long-standing KEV entry
