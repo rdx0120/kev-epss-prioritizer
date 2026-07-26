@@ -59,30 +59,59 @@ class EpssClient:
                 raise OfflineDataMissing(
                     f"{len(misses)} CVEs missing from EPSS cache and --offline set."
                 )
-            fetched = self._fetch(misses)
+            fetched, attempted = self._fetch(misses)
             for cve in misses:
                 score = fetched.get(cve)
                 if score is not None:
                     self.cache.store(f"epss_{cve}", vars(score))
                     out[cve] = score
-                else:
+                elif cve in attempted:
+                    # The API responded successfully and simply has no score
+                    # for this CVE — a real, stable "unscored" result, safe
+                    # to cache so we don't re-query it every run.
                     self.cache.store(f"epss_{cve}", {"_null": True})
+                # else: this CVE's batch request itself failed (network error,
+                # rate limit, outage). Do NOT cache a null — that would wrongly
+                # mark it permanently unscored because of a transient failure.
+                # Just leave it out of this run's results; the next run (or a
+                # cache-clearing rerun) will retry it.
         return out
 
-    def _fetch(self, cves: list[str]) -> dict[str, EpssScore]:
+    def _fetch(self, cves: list[str]) -> tuple[dict[str, EpssScore], set[str]]:
+        """Fetch scores for the given CVEs.
+
+        Returns (scores, attempted) where `attempted` is the set of CVEs whose
+        batch request actually succeeded — used to distinguish "confirmed no
+        score" from "we never got an answer" so a network hiccup can't get
+        cached as a false negative.
+        """
         import requests
 
         result: dict[str, EpssScore] = {}
+        attempted: set[str] = set()
         for i in range(0, len(cves), BATCH_SIZE):
             batch = cves[i : i + BATCH_SIZE]
-            resp = requests.get(
-                EPSS_API,
-                params={"cve": ",".join(batch)},
-                timeout=30,
-                headers={"User-Agent": "kev-epss-prioritizer"},
-            )
-            resp.raise_for_status()
-            for row in resp.json().get("data", []):
+            try:
+                resp = requests.get(
+                    EPSS_API,
+                    params={"cve": ",".join(batch)},
+                    timeout=30,
+                    headers={"User-Agent": "kev-epss-prioritizer"},
+                )
+                resp.raise_for_status()
+                data = resp.json().get("data", [])
+            except (requests.exceptions.RequestException, ValueError) as e:
+                import sys
+                print(
+                    f"[epss] warning: could not fetch scores for {len(batch)} "
+                    f"CVE(s) ({e}). Treating as unscored for this run only — "
+                    f"they will be retried next time (not cached as null).",
+                    file=sys.stderr,
+                )
+                continue  # this batch's CVEs are NOT added to `attempted`
+
+            attempted.update(c.upper() for c in batch)
+            for row in data:
                 cve = (row.get("cve") or "").upper()
                 try:
                     result[cve] = EpssScore(
@@ -93,14 +122,14 @@ class EpssClient:
                     )
                 except (KeyError, ValueError, TypeError):
                     continue
-        return result
+        return result, attempted
 
     def load_scores_from_file(self, path: str) -> None:
         """Seed the cache from an EPSS API JSON dump (used for tests/offline)."""
         import json
         from pathlib import Path
 
-        blob = json.loads(Path(path).read_text())
+        blob = json.loads(Path(path).read_text(encoding="utf-8"))
         for row in blob.get("data", []):
             cve = (row.get("cve") or "").upper()
             if not cve:
