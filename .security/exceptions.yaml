@@ -1,0 +1,47 @@
+# Exceptions for THIS repository only.
+#
+# Federated by design: policy.yaml is centrally governed in secure-pipeline and
+# cannot be edited from here, while suppressions live with the code they excuse
+# and are reviewed by whoever owns it. A suppression is a claim about one
+# codebase -- the rationale below is true of scanner exports and would be FALSE
+# of, say, a parser fed attacker-supplied binaries.
+#
+# Every entry needs id, reason, approver and an ISO expires. Expired, stale
+# (matching no current finding), over-age, and incomplete entries all fail the
+# build. Expiry is what keeps federation from becoming abdication.
+version: 1
+
+# Verified against the scanned repository's origin remote. Pointing another
+# repo's exceptions at this one fails loudly instead of applying them.
+project: rdx0120/kev-epss-prioritizer
+
+exceptions:
+  # The four ids below were taken from a real pipeline run against this
+  # repository, not constructed by hand -- an id that matches no finding is
+  # itself a build failure.
+  - id: "sha256:5681083c51ddb344a02f3e631187b7d06ebe909e7868af3f5da332ab419f4a6d"
+    reason: >-
+      semgrep untrusted-xml-parse on the Nessus parser. .nessus exports are
+      produced by an authenticated scanner inside the trust boundary and are not
+      attacker-supplied in the current deployment. Tracked for migration to
+      defusedxml under SEC-114.
+    approver: rohandalvi2000@gmail.com
+    expires: "2026-10-19"
+  - id: "sha256:4071c1558cdc2f702b55eb1489c49b7c666af3afa3fe17cb8ef795a0fc51d6bd"
+    reason: >-
+      Same rationale as the Nessus parser: OpenVAS XML originates from a
+      first-party scanner. SEC-114.
+    approver: rohandalvi2000@gmail.com
+    expires: "2026-10-19"
+  - id: "sha256:131eca11c197496039241f88ab79537fa25140a309290852cb6e38e8f4bf8524"
+    reason: >-
+      bandit B314 corroborating the semgrep finding above on the same line.
+      Suppressed together so the pair does not half-block. SEC-114.
+    approver: rohandalvi2000@gmail.com
+    expires: "2026-10-19"
+  - id: "sha256:3e9c0a65de8f18d698cbc4c4760fccb8029f6f74899ae8c3f1c5e45ef2bc66bc"
+    reason: >-
+      bandit B314 corroborating the semgrep finding above on the same line.
+      SEC-114.
+    approver: rohandalvi2000@gmail.com
+    expires: "2026-10-19"

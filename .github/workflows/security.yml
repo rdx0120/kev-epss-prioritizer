@@ -1,0 +1,18 @@
+name: security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    # The scanning pipeline is CALLED, not copied. Thresholds, actions and the
+    # weakness taxonomy live in secure-pipeline's policy.yaml and cannot be
+    # relaxed from this repository. What this repo owns is its own
+    # .security/exceptions.yaml -- dated, attributed, expiring.
+    uses: rdx0120/secure-pipeline/.github/workflows/scan.yml@main
